@@ -6,7 +6,7 @@ COPY --from=freeswitch / /build/freeswitch
 # install most recent git version for proper sparse-checkout support
 # https://stackoverflow.com/questions/72223738/failed-to-initialize-sparse-checkout
 RUN echo 'deb https://ppa.launchpadcontent.net/git-core/ppa/ubuntu focal main' > /etc/apt/sources.list.d/git-core-ppa.list && \
-    apt-key adv --keyserver keyserver.ubuntu.com --recv-keys A1715D88E1DF1F24 && \
+    curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xA1715D88E1DF1F24" | gpg --dearmor -o /etc/apt/trusted.gpg.d/git-core-ppa.gpg && \
     apt-get update && \
     apt-get install -y git
 

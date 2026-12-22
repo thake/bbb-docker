@@ -10,5 +10,5 @@ repos/bbb-playback 1e3b6c2
 repos/bbb-webhooks b3a0304
 repos/bbb-webrtc-recorder v0.14.1
 repos/bbb-webrtc-sfu dbeb1e1
-repos/bigbluebutton v3.0.43
-repos/freeswitch v1.11.4
+repos/bigbluebutton v3.0.44
+repos/freeswitch v1.11.5

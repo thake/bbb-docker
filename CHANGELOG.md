@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## Release v3.0.44 (2026-12-22)
+- Update BigBlueButton to `v3.0.44` (security release) and FreeSWITCH to `v1.11.5` (`sofia-sip v1.13.20`)
+- Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-12-09-114541`
+- Use HTTPS keyring fetch for git-core PPA in `mod/freeswitch/Dockerfile`
+
+
 ## Release v3.0.43 (2026-12-22)
 - Update BigBlueButton to `v3.0.43` and Hasura GraphQL Engine to `v2.50.7`
 - Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
