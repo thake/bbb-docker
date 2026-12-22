@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## Release v3.0.43 (2026-12-22)
+- Update BigBlueButton to `v3.0.43` and Hasura GraphQL Engine to `v2.50.7`
+- Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
+
 ## Release v3.0.42 (2026-12-22)
 - Update BigBlueButton to `v3.0.42` (`bbb-graphql-middleware` security fix)
 - Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
