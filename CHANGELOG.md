@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## Release v3.0.40 (2026-12-22) — `thake/bbb-docker` Community Fork
+- Update BigBlueButton to `v3.0.40` (Grails 8 / Spring Boot 4.1.1 / Tomcat 11, Go 1.27.3, Gradle 9.8.1, Node 22.23.4) using `bigbluebutton/bbb-build:v3.0.x-release--2026-10-21-133712`
+- Publish complete image set to `docker.io/thake/*` (base-java, sidecars, and all BBB 3.0.40 services)
+- Backport security hardening from BBB `v3.0.41` / `bigbluebutton/docker` 4.0.3 (`eclipse-temurin:21.0.13.1_2-jre-jammy`, `-XX:-UseBASE64Intrinsics`, `PAGE_TOKEN_SECRET` with safe fallback, `nginx:1.31-alpine` with `http2 off` & Brotli 415 workaround)
+- Fix `pres-checker` Gradle 9 wrapper invocation (`../gradlew jar`) and rootless Podman `tar --no-same-owner` extraction
+- Add FreeSWITCH `v1.11.4`/`v1.11.5` runtime libs (`libminiupnpc17`, `libnatpmp1`, `libsrtp2-1`) and Hasura `HASURA_GRAPHQL_WEBSOCKET_QUEUE_SIZE=10000`
+- Add sequential Podman build & publish script (`scripts/build-and-publish-podman.sh`)
+
 ## Release v3.0.39-2 (2026-10-30)
 - fix broken greenlight host check @achimwilde [#403](https://github.com/bigbluebutton/docker/issues/403)
 

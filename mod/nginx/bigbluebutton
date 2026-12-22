@@ -1,6 +1,13 @@
+# CVE-2026-111497 interim workaround: refuse request bodies that declare
+# Content-Encoding: br. Brotli is the only encoding affected by this CVE.
+map $http_content_encoding $reject_br {
+    default 0;
+    "~*\bbr\b" 1;
+}
+
 server {
   # proxied from HAProxy
-  listen 48082 http2 proxy_protocol;
+  listen 48082 proxy_protocol;
   listen 48081 proxy_protocol;
 
   # optional ports for other reverse proxies
@@ -19,6 +26,14 @@ server {
   # opt-out of google's floc tracking
   # https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
   add_header Permissions-Policy "interest-cohort=()";
+
+  # CVE-2026-111497 interim workaround: reject Brotli request bodies
+  if ($reject_br) {
+      return 415;
+  }
+
+  # Mitigation for nginx2root and possible further http2 bugs
+  http2 off;
 
 
   # Include specific rules for record and playback
@@ -71,6 +86,9 @@ upstream hasura {
 }
 server {
     listen 8185;
+
+    # Mitigation for nginx2root and possible further http2 bugs
+    http2 off;
 
     root /var/www/html;
 

@@ -29,7 +29,7 @@ services:
         - src-common-web=./repos/bigbluebutton/bbb-common-web
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-web:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-web:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
         - redis
@@ -48,6 +48,7 @@ services:
       DOMAIN: ${DOMAIN}
       ENABLE_RECORDING: ${ENABLE_RECORDING:-false}
       SHARED_SECRET: ${SHARED_SECRET}
+      PAGE_TOKEN_SECRET: ${PAGE_TOKEN_SECRET:-}
       WELCOME_MESSAGE: ${WELCOME_MESSAGE:-}
       WELCOME_FOOTER: ${WELCOME_FOOTER}
       STUN_SERVER: stun:${STUN_IP}:${STUN_PORT}
@@ -76,7 +77,7 @@ services:
         - fs-config=./repos/bigbluebutton/bbb-voice-conference/config/freeswitch/conf/
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-freeswitch:{{ .Env.TAG_FREESWITCH }}-{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-freeswitch:{{ .Env.TAG_FREESWITCH }}-{{ .Env.TAG_BBB }}
     restart: unless-stopped
     cap_add:
       - IPC_LOCK
@@ -121,7 +122,7 @@ services:
         - src-html5=./repos/bigbluebutton/bigbluebutton-html5
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-nginx:{{ .Env.TAG_BBB }}-{{ .Env.TAG_PLAYBACK }}-1.29
+    image: thake/bbb-docker-nginx:{{ .Env.TAG_BBB }}-{{ .Env.TAG_PLAYBACK }}-1.31
     restart: unless-stopped
     volumes:
       - ./data/bigbluebutton:/var/bigbluebutton
@@ -167,7 +168,7 @@ services:
         - skin=./repos/bbb-etherpad-skin
       args:
         TAG_ETHERPAD: "2.4.2"
-    image: alangecker/bbb-docker-etherpad:2.4.2-s{{ .Env.COMMIT_ETHERPAD_SKIN }}-p{{ .Env.COMMIT_ETHERPAD_PLUGIN }}
+    image: thake/bbb-docker-etherpad:2.4.2-s{{ .Env.COMMIT_ETHERPAD_SKIN }}-p{{ .Env.COMMIT_ETHERPAD_PLUGIN }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -186,7 +187,7 @@ services:
       context: mod/bbb-pads
       additional_contexts:
         - src=./repos/bbb-pads
-    image: alangecker/bbb-docker-pads:{{ .Env.TAG_PADS }}
+    image: thake/bbb-docker-pads:{{ .Env.TAG_PADS }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -204,7 +205,7 @@ services:
       context: mod/bbb-shared-notes-server
       additional_contexts:
         src: ./repos/bigbluebutton/bbb-shared-notes-server
-    image: alangecker/bbb-shared-notes-server:{{ .Env.TAG_BBB }}
+    image: thake/bbb-shared-notes-server:{{ .Env.TAG_BBB }}
     environment:
       POSTGRES_PASSWORD: ${POSTGRESQL_SECRET:-password}
     depends_on:
@@ -221,7 +222,7 @@ services:
       context: mod/bbb-export-annotations
       additional_contexts:
         src: ./repos/bigbluebutton/bbb-export-annotations
-    image: alangecker/bbb-docker-bbb-export-annotations:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-bbb-export-annotations:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -262,7 +263,7 @@ services:
         - source=./repos/bbb-webrtc-sfu
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-webrtc-sfu:{{ .Env.TAG_WEBRTC_SFU }}
+    image: thake/bbb-docker-webrtc-sfu:{{ .Env.TAG_WEBRTC_SFU }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -293,7 +294,7 @@ services:
         - src-fsesl-akka=./repos/bigbluebutton/akka-bbb-fsesl
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-fsesl-akka:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-fsesl-akka:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -314,7 +315,7 @@ services:
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
         TAG_BBB: {{ .Env.TAG_BBB }}
-    image: alangecker/bbb-docker-apps-akka:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-apps-akka:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -337,8 +338,8 @@ services:
         - src=./repos/bigbluebutton/bbb-graphql-server
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-        GRAPHQL_ENGINE_TAG: v2.49.3
-    image: alangecker/bbb-docker-graphql-server:{{ .Env.TAG_BBB }}
+        GRAPHQL_ENGINE_TAG: {{ .Env.GRAPHQL_ENGINE_TAG }}
+    image: thake/bbb-docker-graphql-server:{{ .Env.TAG_BBB }}
     depends_on:
       - postgres
       - bbb-web
@@ -371,7 +372,7 @@ services:
       {{ end }}
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-graphql-actions:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-graphql-actions:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -396,7 +397,7 @@ services:
       {{ end }}
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
-    image: alangecker/bbb-docker-graphql-middleware:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-graphql-middleware:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - bbb-graphql-server
@@ -433,7 +434,7 @@ services:
 
   periodic:
     build: mod/periodic
-    image: alangecker/bbb-docker-periodic:v3.0.0
+    image: thake/bbb-docker-periodic:v3.0.0
     restart: unless-stopped
 
     volumes:
@@ -461,8 +462,9 @@ services:
         - bbb-conf=./repos/bigbluebutton/bigbluebutton-config
       args:
         BBB_BUILD_TAG: {{ .Env.BBB_BUILD_TAG }}
+        TAG_RECORDINGS: {{ .Env.TAG_BBB }}
         TAG_BBB_PRESENTATION_VIDEO: "5.1.0-rc.4"
-    image: alangecker/bbb-docker-recordings:{{ .Env.TAG_BBB }}
+    image: thake/bbb-docker-recordings:{{ .Env.TAG_BBB }}
     restart: unless-stopped
     depends_on:
       - redis
@@ -491,7 +493,7 @@ services:
       context: mod/bbb-webrtc-recorder
       additional_contexts:
         - src=./repos/bbb-webrtc-recorder
-    image: alangecker/bbb-docker-webrtc-recorder:{{ .Env.TAG_WEBRTC_RECORDER }}
+    image: thake/bbb-docker-webrtc-recorder:{{ .Env.TAG_WEBRTC_RECORDER }}
     depends_on:
       - redis
     volumes: 
@@ -510,7 +512,7 @@ services:
       context: mod/webhooks
       additional_contexts:
         - src=./repos/bbb-webhooks
-    image: alangecker/bbb-docker-webhooks:{{ .Env.TAG_WEBHOOKS }}
+    image: thake/bbb-docker-webhooks:{{ .Env.TAG_WEBHOOKS }}
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}
@@ -526,7 +528,7 @@ services:
 
   haproxy:
     build: mod/haproxy
-    image: alangecker/bbb-haproxy:3.0.9
+    image: thake/bbb-haproxy:3.0.9
     restart: unless-stopped
     volumes:
       - ./data/haproxy/letsencrypt:/etc/letsencrypt

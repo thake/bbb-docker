@@ -36,7 +36,8 @@ function get_tag {
 }
 
 # https://hub.docker.com/r/bigbluebutton/bbb-build
-BBB_BUILD_TAG=v3.0.x-release--2026-08-28-130955
+BBB_BUILD_TAG=v3.0.x-release--2026-10-21-133712
+GRAPHQL_ENGINE_TAG=v2.49.3
 
 
 docker run  \
@@ -52,6 +53,7 @@ docker run  \
     -e COMMIT_ETHERPAD_SKIN=$(get_tag repos/bbb-etherpad-skin) \
     -e COMMIT_ETHERPAD_PLUGIN=$(get_tag repos/bbb-etherpad-plugin) \
     -e BBB_BUILD_TAG=${BBB_BUILD_TAG} \
+    -e GRAPHQL_ENGINE_TAG=${GRAPHQL_ENGINE_TAG} \
     -e DEV_MODE=${DEV_MODE:-false} \
     -e IGNORE_TLS_CERT_ERRORS=${IGNORE_TLS_CERT_ERRORS:-} \
     -e EXTERNAL_IPv6=${EXTERNAL_IPv6:-} \

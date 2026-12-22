@@ -4,7 +4,7 @@ FROM bigbluebutton/bbb-build:$BBB_BUILD_TAG AS builder
 # compile and install mkclean
 RUN cd /tmp \
     && wget https://sourceforge.net/projects/matroska/files/mkclean/mkclean-0.8.10.tar.bz2/download -O mkclean-0.8.10.tar.bz2 \
-    && tar -xf /tmp/mkclean-0.8.10.tar.bz2 \
+    && tar --no-same-owner -xf /tmp/mkclean-0.8.10.tar.bz2 \
     && cd /tmp/mkclean-0.8.10 \
     && sed -i 's/\r//g' ./mkclean/configure.compiled \
     && ./mkclean/configure.compiled \

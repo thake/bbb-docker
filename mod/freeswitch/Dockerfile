@@ -29,7 +29,7 @@ RUN cd /build && ./build.sh
 # add english sounds
 RUN mkdir -p /build/staging/opt/freeswitch/share/freeswitch && \
     wget https://ubuntu.bigbluebutton.org/sounds.tar.gz -O sounds.tar.gz && \
-    tar xvfz sounds.tar.gz -C /build/staging/opt/freeswitch/share/freeswitch && \
+    tar --no-same-owner -xzf sounds.tar.gz -C /build/staging/opt/freeswitch/share/freeswitch && \
     wget https://gitlab.senfcall.de/senfcall-public/mute-and-unmute-sounds/-/archive/master/mute-and-unmute-sounds-master.zip && \
     unzip mute-and-unmute-sounds-master.zip && \
     cd mute-and-unmute-sounds-master/sounds && \
@@ -46,7 +46,7 @@ FROM ubuntu:22.04
 RUN apt-get update && \
     apt-get install -y \
         xmlstarlet wget iptables curl \
-        libfreetype6 libcurl4 libspeex1 libspeexdsp1 libopus0 libsndfile1 libopusfile0 liblua5.2-0 libjbig0 libldns3 libedit2 libtiff5 libpng16-16 libsqlite3-0 \
+        libfreetype6 libcurl4 libspeex1 libspeexdsp1 libopus0 libsndfile1 libopusfile0 liblua5.2-0 libjbig0 libldns3 libedit2 libtiff5 libpng16-16 libsqlite3-0 libminiupnpc17 libnatpmp1 libsrtp2-1 \
     && \
 # install libopusenc0
     wget -O /tmp/libopusenc0_0.2.1-1bbb2_amd64.deb https://launchpad.net/~bigbluebutton/+archive/ubuntu/support/+files/libopusenc0_0.2.1-1bbb2_amd64.deb \
@@ -54,7 +54,7 @@ RUN apt-get update && \
     && rm /tmp/libopusenc0_0.2.1-1bbb2_amd64.deb
 
 # add dockerize
-COPY --from=alangecker/bbb-docker-base-java:21 /usr/local/bin/dockerize /usr/local/bin/dockerize
+COPY --from=thake/bbb-docker-base-java:21 /usr/local/bin/dockerize /usr/local/bin/dockerize
 
 # copy over built freeswitch & config
 COPY --from=builder /build/staging/opt /opt

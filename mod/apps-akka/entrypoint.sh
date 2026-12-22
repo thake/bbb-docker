@@ -14,4 +14,4 @@ yq e -i ".public.kurento.wsUrl = \"wss://$DOMAIN/bbb-webrtc-sfu\"" $TARGET
 yq e -i ".public.pads.url = \"https://$DOMAIN/pad\"" $TARGET
 
 cd /bbb-apps-akka
-/bbb-apps-akka/bin/bbb-apps-akka
+JAVA_OPTS="${JAVA_OPTS:-} -XX:-UseBASE64Intrinsics" /bbb-apps-akka/bin/bbb-apps-akka
