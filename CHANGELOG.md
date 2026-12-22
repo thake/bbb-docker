@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## Release v3.0.41 (2026-12-22)
+- Update BigBlueButton to `v3.0.41` (security release), FreeSWITCH to `v1.11.4`, and `bbb-webrtc-recorder` to `v0.14.1`
+- Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
+
 ## Release v3.0.40 (2026-12-22) — `thake/bbb-docker` Community Fork
 - Update BigBlueButton to `v3.0.40` (Grails 8 / Spring Boot 4.1.1 / Tomcat 11, Go 1.27.3, Gradle 9.8.1, Node 22.23.4) using `bigbluebutton/bbb-build:v3.0.x-release--2026-10-21-133712`
 - Publish complete image set to `docker.io/thake/*` (base-java, sidecars, and all BBB 3.0.40 services)
