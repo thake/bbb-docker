@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## Release v3.0.42 (2026-12-22)
+- Update BigBlueButton to `v3.0.42` (`bbb-graphql-middleware` security fix)
+- Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
+
 ## Release v3.0.41 (2026-12-22)
 - Update BigBlueButton to `v3.0.41` (security release), FreeSWITCH to `v1.11.4`, and `bbb-webrtc-recorder` to `v0.14.1`
 - Build image: `bigbluebutton/bbb-build:v3.0.x-release--2026-11-19-140807`
